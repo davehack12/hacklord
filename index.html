@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hacker Dave — Capabilities Dossier</title>
+  <meta name="description" content="A cinematic hacker-vibe dossier to scare your friend (for prank/roleplay)." />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#050607;
+      --fg:#e6ffe6;
+      --neon:#23ff5d;
+      --muted:#7af59d;
+      --accent:#0df2a7;
+      --danger:#ff2b6a;
+      --glow: 0 0 12px rgba(35,255,93,.45), 0 0 32px rgba(13,242,167,.25);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; background:radial-gradient(1200px 800px at 20% -10%, #0b1510 0%, #050607 45%, #030404 100%);
+      color:var(--fg); font-family:"JetBrains Mono", monospace;
+      overflow-x:hidden;
+    }
+
+    /* Matrix rain */
+    canvas#matrix{position:fixed; inset:0; z-index:0; opacity:.18;}
+
+    /* Scanline film effect */
+    .scanline::after{
+      content:""; position:fixed; inset:0; pointer-events:none; z-index:2;
+      background:repeating-linear-gradient(to bottom, rgba(255,255,255,.05) 0 1px, transparent 1px 2px);
+      opacity:.07; animation:sl 6s linear infinite;
+    }
+    @keyframes sl{0%{opacity:.03}50%{opacity:.12}100%{opacity:.03}}
+
+    /* Header */
+    header{position:relative; z-index:3; padding:20px; display:flex; align-items:center; gap:14px;}
+    .logo{width:44px; height:44px; border:1px solid var(--neon); border-radius:10px;
+      display:grid; place-items:center; box-shadow:var(--glow);
+      animation:pulse 2.5s ease-in-out infinite;}
+    @keyframes pulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-1px) scale(1.05)}}
+    .brand{font-weight:800; font-size:1.1rem; color:var(--neon);}
+    .badge{margin-left:auto; padding:4px 8px; border:1px dashed var(--muted); border-radius:999px; font-size:.75rem; color:var(--muted)}
+
+    .wrap{position:relative; z-index:3; padding:12px 20px 60px; display:grid; gap:16px;}
+
+    .panel{background:rgba(6,16,12,.65); border:1px solid rgba(35,255,93,.25);
+      border-radius:16px; box-shadow:var(--glow); overflow:hidden;}
+
+    .panel .titlebar{display:flex; gap:10px; align-items:center; padding:10px 12px;
+      border-bottom:1px solid rgba(35,255,93,.2); background:rgba(0,0,0,.25)}
+    .dot{width:10px;height:10px;border-radius:50%;}
+    .dot.red{background:var(--danger)}
+    .dot.yellow{background:#ffd840}
+    .dot.green{background:#38ff88}
+    .title{margin-left:6px; color:var(--muted); font-weight:600; font-size:.9rem}
+
+    .term{padding:16px; height:200px; overflow:auto; font-size:.9rem; line-height:1.4;}
+    .cursor{display:inline-block; width:10px; height:1em; background:var(--neon); animation:blink 1s steps(1) infinite}
+    @keyframes blink{50%{opacity:0}}
+
+    .grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+    @media (max-width: 900px){.grid{grid-template-columns:1fr}.term{height:160px}}
+
+    .card .body{padding:16px; overflow:auto}
+    h2{margin:0 0 8px; color:var(--neon)}
+    .cap-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+    @media (max-width:600px){.cap-grid{grid-template-columns:1fr}}
+
+    .cap{border:1px solid rgba(35,255,93,.25); border-radius:12px; padding:10px; background:rgba(0,0,0,.35)}
+    .cap .k{color:var(--accent); font-weight:600}
+    .cap .v{color:var(--fg); font-size:.85rem}
+
+    /* Floating WhatsApp Button */
+    .whatsapp-btn{
+      position:fixed; bottom:20px; right:20px; z-index:50;
+      background:var(--neon); color:#000; font-weight:700;
+      border:none; border-radius:50px; padding:14px 18px;
+      box-shadow:0 0 20px rgba(35,255,93,.6);
+      text-decoration:none; font-size:.9rem;
+      transition:transform .2s ease;
+    }
+    .whatsapp-btn:hover{transform:scale(1.05)}
+  </style>
+</head>
+<body class="scanline">
+  <canvas id="matrix"></canvas>
+
+  <header>
+    <div class="logo">◆</div>
+    <div>
+      <div class="brand">HACKER DAVE</div>
+      <div>Capabilities Dossier</div>
+    </div>
+    <div class="badge">CLEARANCE: OBFUSCATED</div>
+  </header>
+
+  <main class="wrap">
+    <!-- Terminal -->
+    <section class="panel">
+      <div class="titlebar">
+        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+        <span class="title">/var/log/ops/trace</span>
+      </div>
+      <div class="term" id="term"></div>
+    </section>
+
+    <!-- Capabilities -->
+    <section class="grid">
+      <article class="panel card">
+        <div class="titlebar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="title">digital.ops</span></div>
+        <div class="body">
+          <h2>Digital Operations</h2>
+          <div class="cap-grid">
+            <div class="cap"><div class="k">Phishing Operations</div><div class="v">Build convincing links & clone websites to harvest credentials.</div></div>
+            <div class="cap"><div class="k">Email Spoofing</div><div class="v">Send emails appearing from trusted platforms or banks.</div></div>
+            <div class="cap"><div class="k">Account Takeovers</div><div class="v">Access Google, Apple IDs, and social media profiles, etc.</div></div>
+            <div class="cap"><div class="k">Carding & CC Data</div><div class="v">Extract and use stolen credit card information.</div></div>
+            <div class="cap"><div class="k">Fake Receipts & Alerts</div><div class="v">Generate transaction proofs for banks, fintech, and e‑commerce.</div></div>
+            <div class="cap"><div class="k">Loan Manipulation</div><div class="v">Use false identities for approvals on loan apps.</div></div>
+            <div class="cap"><div class="k">Delivery Tracking Exploits</div><div class="v">Create working fake shipment/tracking IDs.</div></div>
+            <div class="cap"><div class="k">SIM & OTP Bypass</div><div class="v">Intercept or trick verification systems.(NOT ALL)</div></div>
+            <div class="cap"><div class="k">Wire Transfers</div><div class="v">Exploit weak platforms to reroute funds.</div></div>
+            <div class="cap"><div class="k">Others</div><div class="v">DM on whatsapp for more info.</div></div>
+          </div>
+        </div>
+      </article>
+      <article class="panel card">
+        <div class="titlebar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="title">covert.skills</span></div>
+        <div class="body">
+          <h2>Exploitation & Stealth</h2>
+          <div class="cap-grid">
+            <div class="cap"><div class="k">System Breach Mastery</div><div class="v">Compromise websites, servers, and apps with surgical precision.</div></div>
+            <div class="cap"><div class="k">Identity Manipulation</div><div class="v">Assume digital profiles indistinguishable from the real thing.</div></div>
+            <div class="cap"><div class="k">Data Extraction</div><div class="v">Pull sensitive information from platforms without detection.</div></div>
+            <div class="cap"><div class="k">Digital Forgery</div><div class="v">Create electronic proofs that pass automated checks.</div></div>
+            <div class="cap"><div class="k">Platform Exploitation</div><div class="v">Find loopholes in financial, logistics, and auth systems.</div></div>
+            <div class="cap"><div class="k">Stealth Operations</div><div class="v">Execute actions leaving no trace in logs or telemetry.</div></div>
+            <div class="cap"><div class="k">Social Engineering</div><div class="v">Influence targets to reveal critical access.</div></div>
+            <div class="cap"><div class="k">Toolsmith</div><div class="v">Build custom scripts tailored for specific intrusions.</div></div>
+            <div class="cap"><div class="k">Adaptive Skills</div><div class="v">Continuously discover new weaknesses — limit unknown.</div></div>
+                        <div class="cap"><div class="k">Others</div><div class="v">DM on whatsapp for more info.</div></div>
+
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- WhatsApp Trick Button -->
+  <a href="https://wa.me/2349076850844" target="_blank" class="whatsapp-btn">Contact on WhatsApp</a>
+
+  <script>
+    // Matrix Rain
+    const canvas=document.getElementById('matrix'),ctx=canvas.getContext('2d');
+    const chars='アカサタナ0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    let fontSize=16,columns,drops;
+    function resize(){
+      canvas.width=innerWidth;canvas.height=innerHeight;
+      fontSize=Math.max(14,Math.floor(innerHeight/45));
+      columns=Math.floor(canvas.width/fontSize);
+      drops=Array(columns).fill(1);
+    }
+    window.addEventListener('resize',resize);resize();
+    function draw(){
+      ctx.fillStyle='rgba(0,0,0,.08)';ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.fillStyle='#23ff5d';ctx.font=fontSize+'px JetBrains Mono';
+      drops.forEach((y,i)=>{const text=chars[Math.floor(Math.random()*chars.length)];
+        ctx.fillText(text,i*fontSize,y*fontSize);
+        drops[i]=y*fontSize>canvas.height&&Math.random()>0.975?0:y+1;});
+      requestAnimationFrame(draw);
+    }draw();
+
+    // Fake Terminal
+    const term=document.getElementById('term');
+    const lines=['[init] secure context ...','[ok] interfaces masked','[trace] loading modules ...','[ok] cipher negotiated','[audit] privileges escalated'];
+    let i=0;
+    function type(){
+      if(i<lines.length){
+        const div=document.createElement('div');term.appendChild(div);
+        let j=0;const id=setInterval(()=>{
+          div.textContent=lines[i].slice(0,++j);
+          if(j>=lines[i].length){clearInterval(id);i++;type();}
+          term.scrollTop=term.scrollHeight;
+        },30);
+      }else{
+        term.innerHTML+='<b>_</b> <span class="cursor"></span>';
+      }
+    }type();
+  </script>
+</body>
+</html>
